@@ -1,0 +1,55 @@
+{
+    "version": 2,
+    "framework": null,
+    "functions": {
+        "api/index.php": {
+            "runtime": "vercel-php@0.7.3"
+        }
+    },
+    "routes": [
+        {
+            "src": "/sw\\.js",
+            "headers": {
+                "Content-Type": "application/javascript; charset=utf-8",
+                "Service-Worker-Allowed": "/",
+                "Cache-Control": "no-cache, no-store, must-revalidate"
+            },
+            "dest": "/public/sw.js"
+        },
+        {
+            "src": "/manifest\\.json",
+            "headers": {
+                "Content-Type": "application/manifest+json; charset=utf-8",
+                "Cache-Control": "no-cache"
+            },
+            "dest": "/public/manifest.json"
+        },
+        {
+            "src": "/(icons|js|build|images|css)/(.*)",
+            "dest": "/public/$1/$2"
+        },
+        {
+            "src": "/(favicon\\.ico|robots\\.txt)",
+            "dest": "/public/$1"
+        },
+        {
+            "src": "/(.*)",
+            "dest": "/api/index.php"
+        }
+    ],
+    "env": {
+        "APP_NAME": "Toko Istianah",
+        "APP_ENV": "production",
+        "APP_DEBUG": "false",
+        "LOG_CHANNEL": "stderr",
+        "SESSION_DRIVER": "cookie",
+        "CACHE_STORE": "array",
+        "DB_CONNECTION": "pgsql",
+        "VIEW_COMPILED_PATH": "/tmp/views",
+        "APP_CONFIG_CACHE": "/tmp/cache/config.php",
+        "APP_ROUTES_CACHE": "/tmp/cache/routes.php",
+        "APP_EVENTS_CACHE": "/tmp/cache/events.php",
+        "APP_PACKAGES_CACHE": "/tmp/cache/packages.php",
+        "APP_SERVICES_CACHE": "/tmp/cache/services.php"
+    }
+}
